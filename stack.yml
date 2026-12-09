@@ -31,6 +31,17 @@ services:
       restart_policy:
         condition: on-failure
 
+  charge-proxy:
+    image: charge-proxy:i1
+    ports:
+      - "8081:8081"
+    networks:
+      - dac-net
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+
 networks:
   dac-net:
     driver: overlay
